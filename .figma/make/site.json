@@ -1,0 +1,10 @@
+{
+  "description": "This interactive tool enables users to explore and compare conflicting insights from multiple AI models, enhancing understanding of complex topics through clear visualizations.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
