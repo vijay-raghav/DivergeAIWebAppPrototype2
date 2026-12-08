@@ -16,6 +16,8 @@ import { BaselineView } from './components/BaselineView'
 import { ConflictCard, type Decision } from './components/ConflictCard'
 import { RichText } from './components/RichText'
 import { MODELS, MODEL_ORDER, SCENARIOS, type Scenario } from './data'
+import { LiveComparison } from './components/LiveComparison'
+import { LiveComparisonV1 } from './components/LiveComparisonV1'
 
 type View = 'ours' | 'baseline'
 
@@ -23,6 +25,24 @@ const PERSONA_ICONS: Record<string, LucideIcon> = { swe: Code2, pm: BriefcaseBus
 const LOAD_MS = 600
 
 export default function App() {
+  const params = new URLSearchParams(window.location.search)
+  const version = params.get('version') || 'v1'
+  const study = params.get('study') === '1'
+  const [mode, setMode] = useState<'live' | 'demo'>('live')
+  return <>
+    {!study && <nav aria-label="Application mode" className="flex items-center justify-between gap-3 border-b border-zinc-200 bg-white px-6 py-2 text-sm">
+      <span className="text-zinc-500">DivergeAI · Research prototype</span>
+      <div className="flex flex-wrap gap-2">
+        {['baseline', 'v1', 'v2'].map(value => <a key={value} href={`?version=${value}`} aria-current={version === value ? 'page' : undefined} className={`rounded-md px-3 py-1.5 ${version === value ? 'bg-indigo-100 text-indigo-900' : 'text-zinc-600'}`}>{value === 'baseline' ? 'Baseline' : value.toUpperCase()}</a>)}
+        <button aria-pressed={mode === 'live'} onClick={() => setMode('live')} className={`rounded-md px-3 py-1.5 ${mode === 'live' ? 'bg-zinc-900 text-white' : 'text-zinc-600'}`}>Live Bedrock</button>
+        <button aria-pressed={mode === 'demo'} onClick={() => setMode('demo')} className={`rounded-md px-3 py-1.5 ${mode === 'demo' ? 'bg-zinc-900 text-white' : 'text-zinc-600'}`}>Scripted demo</button>
+      </div>
+    </nav>}
+    {mode === 'live' ? (version === 'baseline' ? <LiveComparison condition="baseline" /> : version === 'v2' ? <LiveComparison condition="v2" /> : <LiveComparisonV1 />) : <><p className="bg-amber-50 px-6 py-2 text-sm text-amber-900">Scripted demo: responses and metrics are illustrative. Editing the prompt does not change these results.</p><PrototypeApp /></>}
+  </>
+}
+
+function PrototypeApp() {
   const [scenario, setScenario] = useState<Scenario>(SCENARIOS[0])
   const [prompt, setPrompt] = useState(SCENARIOS[0].prompt)
   const [loading, setLoading] = useState(false)

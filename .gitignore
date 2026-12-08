@@ -3,6 +3,8 @@ dist/
 build/
 .cache/
 .env*
+!.env.example
+.data/
 .vite/
 vite.config.*.timestamp-*
 *.tsbuildinfo
@@ -19,3 +21,14 @@ logs/
 # beside it.
 /.plugins/
 /.opencode-skills/
+
+# Cloudflare local secrets and runtime state
+.dev.vars*
+!.dev.vars.example
+.wrangler/
+study-export*.sql
+
+# Local presentation/report exports and research working materials
+/output/
+/haii_project_context_and_prototype_spec.md
+/research/disagreement_literature_and_repository_review.md

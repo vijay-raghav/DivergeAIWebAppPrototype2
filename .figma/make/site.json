@@ -1,10 +1,12 @@
 {
-  "description": "This interactive tool enables users to explore and compare conflicting insights from multiple AI models, enhancing understanding of complex topics through clear visualizations.",
+  "description": "Compare AI answers, inspect disagreements, and verify disputed claims with DivergeAI.",
   "robots": {
     "index": false
   },
   "accessibility": {
     "addBypassLinks": false,
     "ignoreReducedMotion": false
-  }
+  },
+  "title": "DivergeAI",
+  "language": "en"
 }
